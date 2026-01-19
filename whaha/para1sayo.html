@@ -1,0 +1,125 @@
+<html>
+<head>
+    <title>For You 🤍</title>
+
+    <style>
+        body {
+            background-color: white;
+            text-align: center;
+            font-family: "Georgia", serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #e75480;
+            margin-top: 50px;
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+        }
+
+        .question {
+            font-size: 26px;
+            color: #d6336c;
+            margin: 20px 0;
+        }
+
+        button {
+            background-color: #ff8fab;
+            border: none;
+            padding: 12px 28px;
+            font-size: 18px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ff5c8a;
+        }
+
+        .float {
+            position: fixed;
+            font-size: 28px;
+            animation: floatUp 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-160px);
+            }
+        }
+
+        .love-note {
+            margin-top: 30px;
+            font-style: italic;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>HELLOO THIS IS MADE BY MOST AWESOME AND COOLEST GUY </h1>
+    <p>I just wanna say na CRUSH PO KITA </p>
+
+    <div class="question">
+        Do you like me too?
+    </div>
+
+    <button onclick="yesClicked()">Yes 💕</button>
+    <button onclick="noClicked()">No 😿</button>
+
+    <div class="love-note">
+        (HAHAHA PANIS)
+    </div>
+
+    <script>
+        function yesClicked() {
+            const loveItems = ["💗", "💖", "💕", "🐱", "😻", "🐾"];
+
+            for (let i = 0; i < 20; i++) {
+                let item = document.createElement("div");
+                item.className = "float";
+                item.innerHTML = loveItems[Math.floor(Math.random() * loveItems.length)];
+                item.style.left = Math.random() * window.innerWidth + "px";
+                item.style.top = window.innerHeight + "px";
+
+                document.body.appendChild(item);
+
+                setTimeout(() => {
+                    item.remove();
+                }, 3000);
+            }
+        }
+
+        function noClicked() {
+            const sadItems = ["💔", "😿", "🐾"];
+
+            for (let i = 0; i < 10; i++) {
+                let item = document.createElement("div");
+                item.className = "float";
+                item.innerHTML = sadItems[Math.floor(Math.random() * sadItems.length)];
+                item.style.left = Math.random() * window.innerWidth + "px";
+                item.style.top = window.innerHeight + "px";
+
+                document.body.appendChild(item);
+
+                setTimeout(() => {
+                    item.remove();
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
